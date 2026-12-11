@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用说明
+    url: https://github.com/SiveAlice/dsh-upstream-radar/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md
+    about: 五个板块、两种更新方式、收录、报告、FAQ
+  - name: 更新记录
+    url: https://github.com/SiveAlice/dsh-upstream-radar/blob/main/CHANGELOG.md
+    about: 每个版本改了什么
+  - name: 安全策略
+    url: https://github.com/SiveAlice/dsh-upstream-radar/blob/main/SECURITY.md
+    about: 漏洞报告方式与安全边界

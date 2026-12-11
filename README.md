@@ -1,12 +1,32 @@
 # 上游雷达（Upstream Radar）
 
 [![ci](https://github.com/SiveAlice/dsh-upstream-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/SiveAlice/dsh-upstream-radar/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/SiveAlice/dsh-upstream-radar?label=release)](https://github.com/SiveAlice/dsh-upstream-radar/releases)
+[![license](https://img.shields.io/github/license/SiveAlice/dsh-upstream-radar)](LICENSE)
+[![platform](https://img.shields.io/badge/platform-Windows%20%C2%B7%20DSH%200.2.x-2563eb)](https://github.com/SiveAlice/dsh-upstream-radar#兼容性)
 
 DSH 侧栏插件：盯住你装的插件、工具、库和相关仓库，发现新版本或新仓库，**能直接更新，失败能回滚**。
 
 ```
 巡检 → 解读 → 更新（模型 / 程序）→ 体检 → 记账 → 回滚
 ```
+
+![巡检面板](docs/images/panel.png)
+
+## 目录
+
+- [功能](#功能)
+- [安装](#安装)
+- [第一次使用](#第一次使用)
+- [界面](#界面)
+- [配置](#配置)
+- [兼容性](#兼容性)
+- [文档](#文档)
+- [常见问题](#常见问题)
+- [开发](#开发)
+- [贡献](#贡献)
+- [安全](#安全)
+- [许可](#许可)
 
 ## 功能
 
@@ -25,6 +45,38 @@ DSH 侧栏插件：盯住你装的插件、工具、库和相关仓库，发现�
 - **内置规范**：更新前看变更、失败即停、装完验证，不依赖外部技能；
 - **可回滚**：每次成功更新都留备份与记录，一条命令装回旧版。
 
+## 安装
+
+要求：DSH 0.2.x（Windows 优先）、Node 20+。
+
+**方式一：下载 Release（推荐）**
+
+1. 打开 [Releases](https://github.com/SiveAlice/dsh-upstream-radar/releases/latest)，下载 `dsh-upstream-radar-x.y.z.tgz`；
+2. 在 DSH 里安装本地包：让 Agent 执行
+   ```
+   plugin_manager install_bundle <tgz 的绝对路径>
+   ```
+   或在插件管理界面选择「本地安装」；
+3. 侧栏出现雷达图标，点开主面板。
+
+**方式二：从源码打包**
+
+```bash
+git clone https://github.com/SiveAlice/dsh-upstream-radar.git
+cd dsh-upstream-radar
+pnpm pack
+plugin_manager install_bundle "$PWD/dsh-upstream-radar-1.0.3.tgz"
+```
+
+升级：重复上面的步骤安装新 tgz，旧数据会自动沿用。
+
+## 第一次使用
+
+1. **绑定会话**：设置 → 报告会话，选一个打开着的会话（报告和解读会送到那里）；
+2. **选执行方式**：更新页的「模型 / 程序」，随时可切；
+3. **加来源**：收录页可以自动收录已装插件，也能手动加工具或仓库；
+4. **跑一次巡检**：巡检页点「巡检」，看有多少条变化。
+
 ## 界面
 
 巡检页：按 Owner 分组、风险分级、每条可直接更新或解读。
@@ -35,52 +87,20 @@ DSH 侧栏插件：盯住你装的插件、工具、库和相关仓库，发现�
 
 ![更新面板](docs/images/update.png)
 
-## 安装
+## 配置
 
-要求：DSH 0.2.x（Windows 优先）、Node 20+。
-
-1. 从 [Releases](https://github.com/SiveAlice/dsh-upstream-radar/releases) 下载 `dsh-upstream-radar-x.y.z.tgz`；
-2. 在 DSH 里安装本地包：让 Agent 执行
-   ```
-   plugin_manager install_bundle <tgz 的绝对路径>
-   ```
-   或在插件管理界面选择「本地安装」；
-3. 侧栏出现雷达图标，点开主面板。
-
-首次打开会出现「首次使用」卡片：绑定会话 → 选执行方式 → 按需填来源清单。留空也能用（只自动收录已装插件）。
-
-## 第一次使用
-
-1. **绑定会话**：设置 → 报告会话，选一个打开着的会话（报告和解读会送到那里）；
-2. **选执行方式**：更新页的「模型 / 程序」，随时可切；
-3. **加来源**：收录页可以自动收录已装插件，也能手动加工具或仓库；
-4. **跑一次巡检**：巡检页点「巡检」，看有多少条变化。
-
-## 可选依赖
-
-| 能力 | 依赖 | 缺失时 |
-|---|---|---|
-| GitHub 检查 | `gh` CLI 并已登录 | 顶部黄条提示，GitHub 类来源跳过 |
-| 更新后体检 | `health_check.ps1` | 体检记 `skipped`，不会冒充通过 |
-| PowerShell | `pwsh`（推荐 7+） | 回退 `powershell` |
-| 本地版本 | profile 的 `package.json` | 回退清单里的版本 |
-
-路径都能在「设置 → 路径」里手填，留空自动探测。
-
-## 数据在哪
-
-| 内容 | 位置 |
+| 项 | 说明 |
 |---|---|
-| 账本 | `<数据目录>/ledger.json` |
-| 设置 | `<数据目录>/settings.json` |
-| 报告 | `<数据目录>/reports/` |
-| 备份 | `<数据目录>/backups/` |
+| 报告会话 | 报告与解读送到哪个会话；可下拉选、可粘贴 ID |
+| 执行方式 | 模型（交给会话）或程序（宿主直接装） |
+| 扫描节奏 | 手动窗口天数、定时间隔天数（1–30） |
+| 保留策略 | 扫描历史 1–5 次、报告 10/30/50 份 |
+| 路径 | 清单 / gh / pwsh / 体检脚本，留空自动探测 |
+| 环境画像 | 安装位置、禁止触碰目录、红标判定、安装包去留 |
 
-数据目录解析顺序：`DSH_RADAR_DIR` → 旧安装目录（存在就沿用）→ `<profile>/upstream-radar`。
+数据位置见 [使用说明 · 数据与文件](docs/使用说明.md#九数据与文件)。
 
-升级前会把 `settings.json` 和 `ledger.json` 复制到 `pre-upgrade-<版本>/`。
-
-## 环境变量
+环境变量：
 
 | 变量 | 用途 |
 |---|---|
@@ -90,20 +110,26 @@ DSH 侧栏插件：盯住你装的插件、工具、库和相关仓库，发现�
 | `DSH_GH_PATH` | `gh` 路径 |
 | `DSH_PWSH` | `pwsh` 路径 |
 
-## 兼容性与权限
+## 兼容性
 
-- 实测环境：DSH 0.2.2-rc.5 / Windows 11；Linux 与 macOS 未验证；
-- **模型更新**需要会话具备调用 `plugin_manager` 的权限；没有权限时请用「程序」模式；
-- 手动来源里的「探测命令」会真的执行，只填可信命令；
-- 回滚只对 registry 安装的插件有效；git / tarball 安装的用备份恢复；
-- 无遥测、不上传数据：账本、报告、备份全部留在本机。
+| 项 | 要求 |
+|---|---|
+| DSH | `>= 0.2.2-rc.2`（声明于 `dsh.engines`） |
+| Node | `>= 20` |
+| 系统 | Windows 10/11 实测；Linux / macOS 未验证 |
+| 可选依赖 | `gh`（GitHub 检查）、`pwsh`、`health_check.ps1`（体检） |
 
-## 它不做什么
+模型更新需要会话具备调用 `plugin_manager` 的权限；没有权限时请用「程序」模式。
 
-- 不改 Windows 更新、不清理系统缓存；
-- 不代点 UAC、不改注册表；
-- 不装系统级软件（工具类只给手动指引）；
-- 不内置任何凭据。
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| [使用说明](docs/使用说明.md) | 五个板块、两种更新、收录、报告、FAQ |
+| [架构](docs/ARCHITECTURE.md) | 分层、数据流、任务与降级 |
+| [更新记录](CHANGELOG.md) | 每版改了什么 |
+| [Issues](https://github.com/SiveAlice/dsh-upstream-radar/issues) | 报 bug、提需求 |
+| [Releases](https://github.com/SiveAlice/dsh-upstream-radar/releases) | 安装包与版本说明 |
 
 ## 常见问题
 
@@ -119,12 +145,14 @@ DSH 侧栏插件：盯住你装的插件、工具、库和相关仓库，发现�
 **工具类更新一直挂着？**
 它们没有自动通道，更新完点「标记完成」收掉。
 
+更多见 [使用说明 · 常见问题](docs/使用说明.md#十一常见问题)。
+
 ## 开发
 
 ```bash
-node --test test/          # 37 条单测
-node tools/smoke-host.mjs  # 用临时目录 + 假宿主跑一遍 Host 半
-pnpm pack                  # 出 tgz
+node --test            # 37 条单测
+node tools/smoke-host.mjs   # 临时目录 + 假宿主，9 项冒烟
+pnpm pack              # 出 tgz
 ```
 
 目录：
@@ -140,12 +168,12 @@ tools/        开发辅助脚本
 
 ## 贡献
 
-欢迎 Issue 和 PR。提交前请：
+欢迎 Issue 和 PR，提交前请先看 [贡献指南](CONTRIBUTING.md)。
 
-1. `node --test test/` 全过；
-2. 升版本号并更新 `CHANGELOG.md`；
-3. 不要在提交里带 `node_modules`、`*.tgz`、账本和个人数据。
+## 安全
+
+插件不存密钥、不上传数据。漏洞报告方式见 [SECURITY.md](SECURITY.md)。
 
 ## 许可
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 SiveAlice
