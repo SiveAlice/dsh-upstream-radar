@@ -19,4 +19,4 @@ jobs:
           Get-ChildItem core -Filter *.js | ForEach-Object { node --check $_.FullName }
         shell: pwsh
       - name: 单元测试
-        run: node --test test/
+        run: node --test
