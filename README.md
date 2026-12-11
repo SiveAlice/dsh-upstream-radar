@@ -1,5 +1,7 @@
 # 上游雷达（Upstream Radar）
 
+**简体中文** · [English](README.en.md)
+
 [![ci](https://github.com/SiveAlice/dsh-upstream-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/SiveAlice/dsh-upstream-radar/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/SiveAlice/dsh-upstream-radar?label=release)](https://github.com/SiveAlice/dsh-upstream-radar/releases)
 [![license](https://img.shields.io/github/license/SiveAlice/dsh-upstream-radar)](LICENSE)
@@ -128,6 +130,7 @@ plugin_manager install_bundle "$PWD/dsh-upstream-radar-1.0.3.tgz"
 | [使用说明](docs/使用说明.md) | 五个板块、两种更新、收录、报告、FAQ |
 | [架构](docs/ARCHITECTURE.md) | 分层、数据流、任务与降级 |
 | [更新记录](CHANGELOG.md) | 每版改了什么 |
+| [Discussions](https://github.com/SiveAlice/dsh-upstream-radar/discussions) | 使用问题、想法、配置分享 |
 | [Issues](https://github.com/SiveAlice/dsh-upstream-radar/issues) | 报 bug、提需求 |
 | [Releases](https://github.com/SiveAlice/dsh-upstream-radar/releases) | 安装包与版本说明 |
 

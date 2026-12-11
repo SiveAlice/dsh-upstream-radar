@@ -31,7 +31,8 @@
     "LICENSE",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
-    "SECURITY.md"
+    "SECURITY.md",
+    "README.en.md"
   ],
   "engines": {
     "node": ">=20"

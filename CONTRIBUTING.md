@@ -9,6 +9,10 @@
 - 面板顶部是否有降级提示；
 - 相关日志（账本 `actions` 片段、会话报错原文）。
 
+## 提问
+
+使用问题、想法、配置分享请去 [Discussions](https://github.com/SiveAlice/dsh-upstream-radar/discussions)，Issue 留给可复现的 bug。
+
 ## 提代码
 
 1. Fork 并新建分支（`fix/...` 或 `feat/...`）；
