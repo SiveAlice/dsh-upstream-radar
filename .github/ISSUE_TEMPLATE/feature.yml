@@ -1,0 +1,19 @@
+name: 功能建议
+description: 想要新的来源类型、更新方式或报告格式
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题
+      placeholder: 手动添加工具太麻烦，希望能从 winget 列表导入
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你设想的做法
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 试过别的办法吗

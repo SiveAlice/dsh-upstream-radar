@@ -1,0 +1,13 @@
+# 本机私有文件（不进公开仓库）
+core/legacy.local.js
+docs/STATUS.md
+
+# 依赖与产物
+node_modules/
+*.tgz
+
+# 本地快照
+tools/baseline.json
+tools/after.json
+docs/DETAIL.md
+

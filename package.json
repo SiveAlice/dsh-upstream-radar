@@ -1,0 +1,63 @@
+{
+  "name": "dsh-upstream-radar",
+  "version": "1.0.3",
+  "type": "module",
+  "icon": "icon.svg",
+  "description": "上游更新雷达：巡检插件/工具/仓库/组织是否有新版本，按风险分级，并在指定会话里生成报告",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "upstream",
+    "release-watch"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./core": "./core/index.js",
+    "./package.json": "./package.json",
+    "./icon.svg": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "core",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "docs",
+    "examples",
+    "tools/snapshot.ps1",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.2"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/SiveAlice/dsh-upstream-radar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SiveAlice/dsh-upstream-radar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SiveAlice/dsh-upstream-radar/issues"
+  },
+  "author": "SiveAlice"
+}

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    { "kind": "runtime", "name": "FFmpeg", "version": "", "repo": "FFmpeg/FFmpeg" },
+    { "kind": "runtime", "name": "Node.js", "version": "", "repo": "nodejs/node" },
+    { "kind": "runtime", "name": "CPython", "version": "", "repo": "python/cpython" },
+    { "kind": "runtime", "name": "PowerShell", "version": "", "repo": "PowerShell/PowerShell" },
+    { "kind": "runtime", "name": "pnpm", "version": "", "repo": "pnpm/pnpm" },
+    { "kind": "runtime", "name": "uv", "version": "", "repo": "astral-sh/uv" },
+    { "kind": "runtime", "name": "Git for Windows", "version": "", "repo": "git/git" },
+    { "kind": "runtime", "name": "yt-dlp", "version": "", "repo": "yt-dlp/yt-dlp" },
+    { "kind": "lib", "name": "numpy", "version": "", "repo": "numpy/numpy" },
+    { "kind": "lib", "name": "pandas", "version": "", "repo": "pandas-dev/pandas" },
+    { "kind": "lib", "name": "Pillow", "version": "", "repo": "python-pillow/Pillow" },
+    { "kind": "lib", "name": "lxml", "version": "", "repo": "lxml/lxml" }
+  ]
+}

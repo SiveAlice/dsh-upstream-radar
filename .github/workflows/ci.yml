@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 语法检查
+        run: |
+          node --check index.js
+          node --check client.js
+          Get-ChildItem core -Filter *.js | ForEach-Object { node --check $_.FullName }
+        shell: pwsh
+      - name: 单元测试
+        run: node --test test/

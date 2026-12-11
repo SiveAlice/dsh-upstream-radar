@@ -1,0 +1,3 @@
+- insert:
+    - id: upstream-radar
+      name: dsh-upstream-radar
